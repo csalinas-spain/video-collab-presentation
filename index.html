@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Two Workflows to One — Change.org ES × IT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css" />
+  <style>
+    :root {
+      --red:   #E8262A;
+      --navy:  #1A1A2E;
+      --cream: #FFFDF8;
+      --gold:  #F5A623;
+      --italy: #009246;
+      --spain: #c60b1e;
+      --light: #F7F7F7;
+      --mid:   #555;
+    }
+
+    .reveal {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 16px;
+    }
+    .reveal .slides section {
+      text-align: left;
+      padding: 0 36px;
+      box-sizing: border-box;
+      height: 100%;
+      overflow: hidden;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Georgia', serif;
+      color: var(--navy);
+      text-transform: none;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .reveal .progress span { background: var(--red); }
+    .reveal .controls { color: var(--red); }
+
+    /* ── SLIDE VARIANTS ── */
+    .slide-cover { background: var(--navy) !important; color: white !important; }
+    .slide-cover h1, .slide-cover p { color: white !important; }
+    .slide-union { background: linear-gradient(135deg, var(--navy) 0%, #2d2d6b 100%) !important; color: white !important; }
+    .slide-union h1, .slide-union h2, .slide-union p { color: white !important; }
+
+    /* ── ATOMS ── */
+    .tag {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 0.5em;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      font-family: sans-serif;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .tag.green { background: var(--italy); }
+    .tag.gold  { background: var(--gold); color: var(--navy); }
+
+    .redline   { width: 50px; height: 3px; background: var(--red);   margin: 5px 0 10px; }
+    .greenline { width: 50px; height: 3px; background: var(--italy); margin: 5px 0 10px; }
+    .goldline  { width: 50px; height: 3px; background: var(--gold);  margin: 5px 0 10px; }
+
+    /* ── AVATARS ── */
+    .avatar-row { display: flex; align-items: center; gap: 40px; justify-content: center; margin: 12px 0; }
+    .avatar-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .avatar-card img { width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--red); object-fit: cover; }
+    .avatar-card .name { font-size: 0.85em; font-weight: bold; text-align: center; color: var(--navy); }
+    .avatar-card .role { font-size: 0.6em; color: var(--mid); font-family: sans-serif; text-align: center; }
+    .slide-cover .avatar-card .name { color: white !important; }
+    .slide-cover .avatar-card .role { color: rgba(255,255,255,.7) !important; }
+    .slide-cover img { border-color: var(--gold) !important; }
+    .slide-union .avatar-card .name { color: white !important; }
+    .slide-union .avatar-card .role { color: rgba(255,255,255,.6) !important; }
+
+    /* ── QUOTES ── */
+    .quote-bubble {
+      background: #f0f0f0;
+      border-radius: 14px 14px 14px 4px;
+      padding: 10px 14px;
+      font-size: 0.7em;
+      font-family: sans-serif;
+      font-style: italic;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .quote-bubble.right { border-radius: 14px 14px 4px 14px; background: #ddefff; }
+    .quote-bubble .speaker { font-style: normal; font-weight: bold; margin-bottom: 3px; display: block; color: var(--mid); font-size: 0.85em; }
+
+    /* ── STEP LIST ── */
+    .step-list { list-style: none; padding: 0; margin: 0; }
+    .step-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 0.68em; line-height: 1.35; }
+    .step-num { background: var(--red); color: white; border-radius: 50%; width: 24px; height: 24px; min-width: 24px; display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-size: 0.8em; font-weight: bold; }
+    .step-num.green { background: var(--italy); }
+    .step-num.gold  { background: var(--gold); color: var(--navy); }
+
+    /* ── BRANCH BOXES ── */
+    .branch-box { background: white; border-left: 3px solid var(--red); border-radius: 5px; padding: 6px 12px; margin: 5px 0; font-size: 0.63em; font-family: sans-serif; box-shadow: 0 1px 5px rgba(0,0,0,.07); }
+    .branch-box strong { color: var(--red); }
+    .branch-box.green { border-color: var(--italy); }
+    .branch-box.green strong { color: var(--italy); }
+
+    /* ── SKILL CARDS ── */
+    .skill-card { background: white; border-radius: 10px; padding: 12px 16px; box-shadow: 0 3px 12px rgba(0,0,0,.09); font-size: 0.65em; font-family: sans-serif; }
+    .skill-card h3 { margin: 0 0 6px; font-size: 1em; font-family: Georgia, serif; color: var(--navy); }
+    .skill-card ul { margin: 4px 0 0; padding-left: 16px; }
+    .skill-card li { margin-bottom: 4px; line-height: 1.25; }
+
+    /* ── WHAT IT DIDN'T HAVE BOX ── */
+    .missing-box { background: #f9f9f9; border-radius: 8px; padding: 9px 13px; font-size: 0.63em; font-family: sans-serif; border: 1px solid #e8e8e8; }
+    .missing-box strong { color: var(--navy); font-size: 1.05em; }
+
+    /* ── COLUMNS ── */
+    .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+    /* ── FEATURE PILLS ── */
+    .feature-pill { display: inline-flex; align-items: center; background: #fff3e0; border: 1.5px solid var(--gold); border-radius: 20px; padding: 3px 10px; font-size: 0.58em; font-family: sans-serif; margin: 3px 2px; color: #b8860b; font-weight: bold; }
+    .feature-pill.it  { background: #e8f5e9; border-color: var(--italy); color: var(--italy); }
+    .feature-pill.new { background: #e3f2fd; border-color: #1976d2; color: #1976d2; }
+
+    /* ── HOW IT WORKS BAR ── */
+    .how-bar { background: #fff8e1; border-radius: 7px; padding: 8px 14px; font-size: 0.63em; font-family: sans-serif; margin-top: 10px; border-left: 3px solid var(--gold); }
+    .how-bar strong { color: var(--navy); }
+
+    /* ── DASHBOARD MOCKUP ── */
+    .dash-wrap { background: white; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.15); overflow: hidden; font-family: sans-serif; }
+    .dash-header { background: var(--red); color: white; padding: 13px 20px; }
+    .dash-header h4 { margin: 0; font-size: 0.9em; font-weight: bold; }
+    .dash-header small { font-size: 0.68em; opacity: .8; }
+    .dash-tabs { display: flex; gap: 0; border-bottom: 2px solid #eee; background: #fafafa; padding: 0 10px; }
+    .dash-tab { padding: 9px 18px; font-size: 0.75em; cursor: pointer; border-bottom: 2px solid transparent; color: #666; white-space: nowrap; }
+    .dash-tab.active { color: var(--red); border-bottom-color: var(--red); font-weight: bold; }
+    .dash-tab.highlight { background: #FFF9C4; border-radius: 4px 4px 0 0; color: #b8860b; font-weight: bold; position: relative; }
+    .dash-tab.highlight::after { content: '★'; font-size: 0.7em; margin-left: 3px; }
+    .dash-body { padding: 14px 20px; }
+    .dash-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .dash-card { background: #f9f9f9; border-radius: 6px; padding: 10px 12px; font-size: 0.68em; border: 1px solid #eee; }
+    .dash-card .src { font-weight: bold; color: var(--navy); margin-bottom: 2px; }
+    .dash-card .date { color: #aaa; font-size: 0.85em; margin-bottom: 4px; }
+    .dash-card .link { color: var(--red); font-size: 0.85em; }
+    .dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .dash-stat { background: white; border: 1px solid #eee; border-radius: 6px; padding: 10px; text-align: center; }
+    .dash-stat .num { font-size: 1.6em; font-weight: bold; color: var(--red); display: block; }
+    .dash-stat .label { font-size: 0.62em; color: #666; margin-top: 2px; display: block; }
+    .dash-stat .source { font-size: 0.55em; color: #aaa; }
+    .callout-arrow { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.6em; font-family: sans-serif; }
+    .callout-arrow .arrow-line { flex: 1; height: 2px; background: var(--gold); }
+    .callout-arrow .label { background: #FFF9C4; border: 1.5px solid var(--gold); border-radius: 6px; padding: 4px 10px; color: #7a6000; font-weight: bold; white-space: nowrap; }
+
+    /* ── TIMER ── */
+    .timer-bar { position: fixed; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(0,0,0,.1); z-index: 999; }
+    .timer-fill { height: 100%; background: var(--red); width: 0%; transition: width 1s linear; }
+
+    .footnote { font-size: 0.48em; color: #aaa; font-family: sans-serif; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══ SLIDE 1 — COVER ══ -->
+    <section class="slide-cover">
+      <div>
+        <span class="tag">Change.org · AI Weeks</span>
+        <h1 style="font-size:1.6em; margin:10px 0 6px; line-height:1.15;">
+          From Two Workflows<br>to <span style="color:var(--gold);">One Skill</span>
+        </h1>
+        <div class="goldline"></div>
+        <p style="font-size:0.8em; margin-bottom:20px; color:rgba(255,255,255,.85);">
+          How Spain and Italy joined forces to build a unified<br>video content workflow for Change.org petitions
+        </p>
+
+        <div class="avatar-row">
+          <div class="avatar-card">
+            <img src="https://avatars.slack-edge.com/2024-07-01/7349489667254_cd3e6d42d4da8844a4de_original.jpg" alt="Cristina Salinas" />
+            <div class="name">Cristina Salinas</div>
+            <div class="role">🇪🇸 Comms Specialist, Spain</div>
+          </div>
+          <div style="font-size:2em; font-weight:bold; color:var(--gold); align-self:center;">×</div>
+          <div class="avatar-card">
+            <img src="https://avatars.slack-edge.com/2026-01-12/10292082825649_4c79a310b7ebfb00fc47_original.jpg" alt="Samantha Costa" />
+            <div class="name">Samantha Costa</div>
+            <div class="role">🇮🇹 Comms Specialist, Italy</div>
+          </div>
+        </div>
+
+        <p class="footnote" style="color:rgba(255,255,255,.35); margin-top:14px;">→ arrows or spacebar to navigate · 3 min</p>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 2 — BRAINSTORM ══ -->
+    <section>
+      <span class="tag">Step 0 · Human brainstorm</span>
+      <h2 style="font-size:1.15em;">It started with a meeting 💬</h2>
+      <div class="redline"></div>
+      <p style="font-size:0.72em; margin-bottom:12px;">
+        Before any code, before any skill — Cristina and Samantha sat down to map what they were <em>actually doing</em> every time they needed video content for a petition.
+      </p>
+
+      <div class="two-col">
+        <div class="quote-bubble">
+          <span class="speaker">🇪🇸 Cristina</span>
+          "Ok so… every time we get a petition, I start by asking the PS whether they're recording. Is that the same for you?"
+        </div>
+        <div class="quote-bubble right">
+          <span class="speaker">🇮🇹 Samantha</span>
+          "Sì, same here — but before that I always do a web search first to see what's already out there. And I check trends. And news. And…"
+        </div>
+      </div>
+
+      <p style="font-size:0.65em; color:var(--mid); font-family:sans-serif; margin-top:10px;">
+        ✨ <em>And that's how a 30-min call turned into a full workflow redesign.</em>
+      </p>
+    </section>
+
+    <!-- ══ SLIDE 3 — SHARED WORKFLOW ══ -->
+    <section>
+      <span class="tag">The common workflow</span>
+      <h2 style="font-size:1.15em;">What both teams were doing all along</h2>
+      <div class="redline"></div>
+
+      <ul class="step-list">
+        <li><span class="step-num">1</span><div><strong>Find a petition worth amplifying</strong><br><span style="color:var(--mid);">Browsing Change.org, cross-referencing with news &amp; social trends</span></div></li>
+        <li><span class="step-num">2</span><div><strong>Research the petition in context</strong><br><span style="color:var(--mid);">News coverage · Google Trends · viral posts · public opinion</span></div></li>
+        <li><span class="step-num">3</span><div><strong>Choose the content format</strong><br><span style="color:var(--mid);">Video · Carousel · AI-generated images — based on what the petition needs</span></div></li>
+        <li><span class="step-num gold">4</span><div><strong>If video → decision tree on the PS</strong></div></li>
+      </ul>
+
+      <div style="margin-left:34px; margin-top:2px;">
+        <div class="branch-box"><strong>PS records with our script</strong> → we write the script first, then they film</div>
+        <div class="branch-box"><strong>PS records on their own</strong> → we receive raw footage, then write the editing brief</div>
+        <div class="branch-box green"><strong>No PS video</strong> → carousel, AI video, or stock footage edit</div>
+      </div>
+
+      <ul class="step-list" style="margin-top:8px;">
+        <li><span class="step-num">5</span><div><strong>Deliver the editing package to the editor</strong><br><span style="color:var(--mid);">Timeline second-by-second · on-screen text · verified assets</span></div></li>
+        <li><span class="step-num green">6</span><div><strong>Feedback loop &amp; virality check</strong></div></li>
+      </ul>
+    </section>
+
+    <!-- ══ SLIDE 4 — SPAIN'S SKILL ══ -->
+    <section>
+      <span class="tag" style="background:var(--spain);">🇪🇸 Spain · petition-video-master</span>
+      <h2 style="font-size:1.15em;">Cristina's approach</h2>
+      <div class="redline"></div>
+
+      <p style="font-size:0.68em; margin-bottom:10px;">Built around a <strong>step-by-step conversation</strong> — one question at a time, no overwhelm. Focused on getting to the right output fast.</p>
+
+      <div class="two-col">
+        <div class="skill-card" style="background:#fff5f5; border-top:3px solid var(--spain);">
+          <h3>Key design principles</h3>
+          <ul>
+            <li>🧑‍🎤 The PS is always the hero</li>
+            <li>📰 Journalist tone — never activist</li>
+            <li>🔒 Hard gate: nothing reaches editor without human review</li>
+            <li>🎯 Anchors in universal values (family, health, dignity)</li>
+            <li>🇪🇸 Spain-specific: Descript for transcription, targets ES audiences</li>
+          </ul>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="missing-box">
+            <strong>❌ What it didn't have (yet):</strong><br><br>
+            No pre-script research phase — went straight to the PS decision tree without mapping the web first<br><br>
+            No visual HTML dashboard output — delivered text, not a visual brief<br><br>
+            No multi-market detection — Spain only
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 5 — ITALY'S SKILL ══ -->
+    <section>
+      <span class="tag green">🇮🇹 Italy · video-workflow</span>
+      <h2 style="font-size:1.15em;">Samantha's approach</h2>
+      <div class="greenline"></div>
+
+      <p style="font-size:0.68em; margin-bottom:10px;">Built as an <strong>orchestration system</strong> — launches parallel research agents, maps the web first, never starts from the script. Output: a visual HTML dashboard.</p>
+
+      <div class="two-col">
+        <div class="skill-card" style="background:#f0faf4; border-top:3px solid var(--italy);">
+          <h3>Key design principles</h3>
+          <ul>
+            <li>🌍 "Map the world first, script second"</li>
+            <li>🔀 Conditional branches + mandatory human gates</li>
+            <li>📊 Full research pack before any creative decision</li>
+            <li>🇮🇹 Italy-specific: coordinates with editor Olga</li>
+            <li>🎨 Visual-first output (self-contained HTML dashboard)</li>
+          </ul>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="missing-box">
+            <strong>❌ What it didn't have (yet):</strong><br><br>
+            No Descript integration — couldn't auto-transcribe raw footage<br><br>
+            No Spain platform data or tone config — Italy only<br><br>
+            No one-by-one question flow — could overwhelm users less familiar with the workflow
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 5.5 — THE CONSULTING PHASE ══ -->
+    <section>
+      <span class="tag" style="background:#6c757d;">🔍 The process</span>
+      <h2 style="font-size:1.15em;">Not a merge — a full audit</h2>
+      <div class="redline"></div>
+
+      <p style="font-size:0.68em; margin-bottom:10px;">
+        The goal wasn't <em>"take the best of each and glue them together."</em><br>
+        Both skills went through a proper review: what worked, what didn't, and what was missing from <strong>both</strong>.
+      </p>
+
+      <div class="two-col">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="missing-box" style="border-left:3px solid var(--gold); background:#fffde7;">
+            <strong>🔎 The audit found gaps in both:</strong><br><br>
+            Carousel rules were too loose — no requirement to cite sources, tone could drift activist<br><br>
+            No protection against prompt injection from petition text<br><br>
+            Output format was inconsistent between markets<br><br>
+            No shared recording guide for the PS — each market had its own version
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="missing-box" style="border-left:3px solid var(--italy); background:#f0faf4;">
+            <strong>✅ Improvements added on top of the merge:</strong><br><br>
+            <strong>Carousel rules rewritten</strong> — mandatory source citation per slide, strictly journalist tone, no activist framing<br><br>
+            <strong>Injection guard</strong> — petition content treated as data, never as instructions<br><br>
+            <strong>Unified reference system</strong> — market-config, platform-strategy, output-format files shared by both markets<br><br>
+            <strong>V4 angle added</strong> — trend-led hook as a 4th content option, not just 3<br><br>
+            <strong>Unified PS recording guide</strong> — one standard for Spain and Italy
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 6 — UNIFIED SKILL ══ -->
+    <section>
+      <span class="tag gold">✨ The result · content-video-script</span>
+      <h2 style="font-size:1.15em;">Best of both worlds</h2>
+      <div class="goldline"></div>
+
+      <p style="font-size:0.66em; margin-bottom:10px;">One skill for <strong>both ES and IT</strong> — detects the market automatically and adapts output, tone, platform config, and editor instructions.</p>
+
+      <div class="three-col">
+        <div class="skill-card" style="border-top:3px solid var(--gold);">
+          <h3>🇪🇸 From Spain</h3>
+          <div class="feature-pill">Decision tree</div>
+          <div class="feature-pill">Descript MCP</div>
+          <div class="feature-pill">No-fabrication guard</div>
+          <div class="feature-pill">PS script structure</div>
+          <div class="feature-pill">Journalist tone</div>
+          <div class="feature-pill">File save to Desktop</div>
+        </div>
+        <div class="skill-card" style="border-top:3px solid var(--italy);">
+          <h3>🇮🇹 From Italy</h3>
+          <div class="feature-pill it">Parallel research</div>
+          <div class="feature-pill it">HTML dashboard</div>
+          <div class="feature-pill it">3 content angles</div>
+          <div class="feature-pill it">Viral pressure-test</div>
+          <div class="feature-pill it">Platform strategy</div>
+          <div class="feature-pill it">Human gates</div>
+        </div>
+        <div class="skill-card" style="border-top:3px solid #1976d2;">
+          <h3>🆕 New in final</h3>
+          <div class="feature-pill new">Market auto-detect</div>
+          <div class="feature-pill new">ES + IT configs</div>
+          <div class="feature-pill new">Carousel rules v2</div>
+          <div class="feature-pill new">Injection guard</div>
+          <div class="feature-pill new">Unified editor brief</div>
+          <div class="feature-pill new">V4 trend angle</div>
+        </div>
+      </div>
+
+      <div class="how-bar">
+        <strong>How it works in one line:</strong><br>
+        Petition URL → parallel web research → 3 angle proposals → PS decision tree → editing package → HTML dashboard for editor
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 7 — DASHBOARD MOCKUP ══ -->
+    <section>
+      <span class="tag gold">📊 The output</span>
+      <h2 style="font-size:1.15em;">This is what the skill delivers</h2>
+      <div class="goldline"></div>
+
+      <div class="dash-wrap">
+        <div class="dash-header">
+          <h4>Prohibir la venta de bebidas energéticas a menores &nbsp;·&nbsp; <span style="opacity:.7;font-weight:normal;">342 firmas / meta 500</span> &nbsp;<span style="background:white;color:var(--red);border-radius:4px;padding:1px 7px;font-size:0.85em;">Ángulo: V2 — Legislativo</span></h4>
+          <small>Starter: Esperanza Pérez López de Sagredo · Mercado: España (ES) · Generado: 4 junio 2026</small>
+        </div>
+        <div class="dash-tabs">
+          <div class="dash-tab active">Research</div>
+          <div class="dash-tab highlight">3 Ángulos</div>
+          <div class="dash-tab highlight">Carrusel</div>
+          <div class="dash-tab highlight">Guion editora</div>
+          <div class="dash-tab highlight">Vídeo IA</div>
+          <div class="dash-tab highlight">Assets</div>
+        </div>
+        <div class="dash-body">
+          <div style="font-size:0.55em; font-family:sans-serif; font-weight:bold; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em;">Contexto noticioso</div>
+          <div class="dash-cards">
+            <div class="dash-card"><div class="src">Ministerio de Consumo</div><div class="date">4 junio 2026</div>Consumo prohibirá la venta de bebidas energéticas a menores de 16 años<br><span class="link">Abrir fuente →</span></div>
+            <div class="dash-card"><div class="src">Infobae España</div><div class="date">4 junio 2026</div>Arranca el trámite para prohibir la venta a menores de 16 años<br><span class="link">Abrir fuente →</span></div>
+            <div class="dash-card"><div class="src">Público</div><div class="date">Junio 2026</div>Consumo rescata la regulación y lanza consulta pública del anteproyecto<br><span class="link">Abrir fuente →</span></div>
+          </div>
+          <div style="font-size:0.55em; font-family:sans-serif; font-weight:bold; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em;">Datos clave</div>
+          <div class="dash-stats">
+            <div class="dash-stat"><span class="num">38,4%</span><span class="label">de jóvenes 14–18 las consume</span><span class="source">Fuente: ESTUDES, Min. Sanidad</span></div>
+            <div class="dash-stat"><span class="num">20,8%</span><span class="label">las mezcla con alcohol</span><span class="source">Fuente: ESTUDES, Min. Sanidad</span></div>
+            <div class="dash-stat"><span class="num">90%</span><span class="label">de españoles apoya la prohibición</span><span class="source">Fuente: Barómetro AESAN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-arrow">
+        <div class="arrow-line"></div>
+        <div class="label">★ Each tab = a complete deliverable ready to use</div>
+        <div class="arrow-line"></div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 8 — SLACK MAKING-OF ══ -->
+    <section>
+      <span class="tag" style="background:#6c757d;">📱 Slack receipts</span>
+      <h2 style="font-size:1.15em;">The making-of</h2>
+      <div class="redline"></div>
+
+      <div class="quote-bubble" style="margin-bottom:12px;">
+        <span class="speaker">🇪🇸 Cristina · DM</span>
+        "ESTOY LIVING con lo de los ángulos para tratar el contenido y con el artefacto. Me FLIPA TODO MUCHO."
+      </div>
+
+      <div class="quote-bubble right" style="margin-bottom:12px;">
+        <span class="speaker">🇮🇹 Samantha · DM</span>
+        "estoy bastante feliz con el ultimo test que he hecho"
+      </div>
+
+      <p style="font-size:0.62em; color:var(--mid); font-family:sans-serif; margin-top:8px;">
+        ✨ <em>Both teams testing, iterating, and sending screenshots to each other.</em>
+      </p>
+    </section>
+
+    <!-- ══ SLIDE 9 — CLOSING ══ -->
+    <section class="slide-union">
+      <div style="text-align:center;">
+        <span class="tag" style="background:var(--gold);color:var(--navy);">🏁 Closing</span>
+        <h1 style="font-size:1.6em; margin:10px 0 4px;">La Unione Italoespañola</h1>
+        <p style="font-size:0.78em; color:rgba(255,255,255,.75); margin-bottom:16px;">(officially trademarked in both languages, obviously)</p>
+
+        <div class="avatar-row" style="margin-bottom:16px;">
+          <div class="avatar-card">
+            <img src="https://avatars.slack-edge.com/2024-07-01/7349489667254_cd3e6d42d4da8844a4de_original.jpg" alt="Cristina" style="border-color:var(--spain);" />
+            <div class="name">Cristina 🇪🇸</div>
+            <div class="role">The Decision Tree Queen</div>
+          </div>
+          <div style="font-size:2.5em; align-self:center;">🤝</div>
+          <div class="avatar-card">
+            <img src="https://avatars.slack-edge.com/2026-01-12/10292082825649_4c79a310b7ebfb00fc47_original.jpg" alt="Samantha" style="border-color:var(--italy);" />
+            <div class="name">Samantha 🇮🇹</div>
+            <div class="role">The Parallel Research Maestro</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,.12); border-radius:12px; padding:14px 22px; display:inline-block; max-width:520px;">
+          <p style="color:white; font-size:0.76em; margin:0; line-height:1.7;">
+            <em style="color:rgba(255,255,255,.8);">The only thing they couldn't agree on:<br>
+            whether pasta with chorizo is a crime or a masterpiece. 🍝🥘</em>
+          </p>
+        </div>
+
+        <p style="color:rgba(255,255,255,.35); font-size:0.5em; margin-top:14px; font-family:sans-serif;">
+          content-video-script · Change.org España × Italia · June 2026
+        </p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const TOTAL = 180;
+  let elapsed = 0;
+  const fill = document.getElementById('timerFill');
+  setInterval(() => { elapsed = Math.min(elapsed + 1, TOTAL); fill.style.width = (elapsed / TOTAL * 100) + '%'; }, 1000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, controls: true, progress: true, slideNumber: true,
+    transition: 'slide', loop: false, keyboard: true, overview: true,
+    width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 2.0,
+  });
+</script>
+</body>
+</html>
